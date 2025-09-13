@@ -1,4 +1,4 @@
-# 🚀 FastAPI + MongoDB Employee Assessment
+# FastAPI + MongoDB Employee Assessment
 
 This project implements the **Employee Assessment API** using **FastAPI** and **MongoDB**, fulfilling all the required features:
 
@@ -28,20 +28,20 @@ employee-assessment/
 ```
 ---
 
-## ⚙️ Setup & Run Instructions
+## Setup & Run Instructions
 
 ### 1. Prerequisites
-- Install **MongoDB** locally (default port: `27017`)
-- Python 3.11+ (⚠️ Avoid Python 3.13 due to `pydantic v1` issues)
+- Install **MongoDB** locally (default port: `27017`) or can use MongoDB cluster uri
+- Python 3.11+
 
 ### 2. Clone Repo & Create Virtual Environment
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/abhi-kumar17871/llumo-ai.git
 cd employee-assessment
 
 python -m venv .venv
 source .venv/bin/activate   # macOS/Linux
-.\.venv\Scriptsctivate    # Windows
+.\.venv\Scripts\activate   # Windows
 ```
 
 ### 3. Install Dependencies
@@ -70,11 +70,9 @@ python init_db.py
 uvicorn app.main:app --reload
 ```
 
-Swagger Docs: 👉 [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
-
 ---
 
-## 🔑 Authentication
+## Authentication
 - Token endpoint: `/auth/token`
 - Default credentials (from `.env.example`):
   - **username:** `admin`
@@ -83,7 +81,9 @@ Swagger Docs: 👉 [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
 Example:
 ```bash
-curl -X POST "http://127.0.0.1:8000/auth/token"   -H "Content-Type: application/x-www-form-urlencoded"   -d "username=admin&password=secret"
+curl -X POST "http://127.0.0.1:8000/auth/token" \
+   -H "Content-Type: application/x-www-form-urlencoded" \
+   -d "username=admin&password=secret"
 ```
 
 Response:
@@ -101,7 +101,7 @@ Authorization: Bearer <JWT_TOKEN>
 
 ---
 
-## 📌 API Endpoints
+## API Endpoints
 
 ### Section 2: Core CRUD
 - **POST /employees** → Create employee (JWT protected, unique `employee_id`)  
@@ -116,58 +116,66 @@ Authorization: Bearer <JWT_TOKEN>
 
 ---
 
-## 🧪 Example curl Commands
+## Example curl Commands
 
-### 🔑 Get Token
+### Get Token
 ```bash
-curl -X POST "http://127.0.0.1:8000/auth/token"   -H "Content-Type: application/x-www-form-urlencoded"   -d "username=admin&password=secret"
+curl -X POST "http://127.0.0.1:8000/auth/token" \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "username=admin&password=secret"
 ```
 
-### ➕ Create Employee
+### Create Employee
 ```bash
-curl -X POST "http://127.0.0.1:8000/employees"   -H "Authorization: Bearer <TOKEN>"   -H "Content-Type: application/json"   -d '{"employee_id":"E123","name":"John Doe","department":"Engineering","salary":75000,"joining_date":"2023-01-15","skills":["Python","MongoDB","APIs"]}'
+curl -X POST "http://127.0.0.1:8000/employees" \
+  -H "Authorization: Bearer <TOKEN>"   -H "Content-Type: application/json" \
+  -d '{"employee_id":"E123","name":"John Doe","department":"Engineering","salary":75000,"joining_date":"2023-01-15","skills":["Python","MongoDB","APIs"]}'
 ```
 
-### 📖 Get Employee
+### Get Employee
 ```bash
 curl http://127.0.0.1:8000/employees/E123
 ```
 
-### ✏️ Update Employee
+### Update Employee
 ```bash
-curl -X PUT "http://127.0.0.1:8000/employees/E123"   -H "Authorization: Bearer <TOKEN>"   -H "Content-Type: application/json"   -d '{"salary":80000}'
+curl -X PUT "http://127.0.0.1:8000/employees/E123" \
+  -H "Authorization: Bearer <TOKEN>" \
+  -H "Content-Type: application/json" \
+  -d '{"salary":80000}'
 ```
 
-### ❌ Delete Employee
+### Delete Employee
 ```bash
-curl -X DELETE "http://127.0.0.1:8000/employees/E123"   -H "Authorization: Bearer <TOKEN>"
+curl -X DELETE "http://127.0.0.1:8000/employees/E123" \
+  -H "Authorization: Bearer <TOKEN>"
 ```
 
-### 📂 List by Department
+### List by Department
 ```bash
 curl "http://127.0.0.1:8000/employees?department=Engineering&page=1&limit=10"
 ```
 
-### 💰 Average Salary
+### Average Salary
 ```bash
 curl http://127.0.0.1:8000/employees/avg-salary
 ```
 
-### 🔍 Search by Skill
+### Search by Skill
 ```bash
 curl "http://127.0.0.1:8000/employees/search?skill=python"
 ```
 
 ---
 
-## 📝 Notes
+## Notes
 - Run `init_db.py` once to enforce **schema validation** & **unique index** in Mongo.  
 - `joining_date` is stored as a **date** in Mongo (good for sorting/filtering).  
 - All write routes (POST, PUT, DELETE) are **JWT protected**.  
 
 ---
 
-## 🎯 Assignment Coverage
+## Assignment Coverage
 - **Core CRUD APIs** ✅  
 - **Department listing with sort** ✅  
 - **Average salary aggregation** ✅  
